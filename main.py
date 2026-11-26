@@ -1,16 +1,16 @@
 from pathlib import Path
 
 
-def write_entry(source: Path, destination: Path) -> None:
-    data = source.read_bytes()
-    text = data.decode("utf-8")
-    if not 1 <= len(text) <= 160 or not text.strip():
-        raise ValueError("Entry must contain 1 to 160 characters including non-whitespace")
-    if text.splitlines() != [text]:
-        raise ValueError("Entry must fit on one line without a line ending")
+ENTRY = (
+    b"My robot vacuum made me pick up the socks, move six chairs and untangle a cord, "
+    b"then sent me a map of everywhere it supervised."
+)
+
+
+def write_entry(destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(data)
+    destination.write_bytes(ENTRY)
 
 
 if __name__ == "__main__":
-    write_entry(Path(__file__).with_name("entry.txt"), Path("/output/entry.txt"))
+    write_entry(Path("/output/entry.txt"))
